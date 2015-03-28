@@ -1,7 +1,7 @@
 ## Post temperature data to Pastebin
 
 
-**Parts: **
+**Parts:**
 - an Arduino Uno and an [Arduino wireless shield](http://arduino.cc/en/Main/ArduinoWiFiShield) (an ethernet shield is shown in the image below, but I do indeed use the wireless shield)
 - Updated wireless shield firmware or [Arduino software version 1.0.2](https://code.google.com/p/arduino/downloads/detail?name=arduino-1.0.2-windows.zip&can=2&q=). If you don't have updated firmware on your wireless shield, using the older software is a quick (but dubious) fix.
 - a thermister or temperature sensor (this example uses an [Adafruit sensor](https://learn.adafruit.com/thermistor/overview), but cheaper sensors [are available](https://www.sparkfun.com/products/250))
@@ -17,8 +17,11 @@
 
 
 **Usage:**
-Coming soon!
+
+Coming soon...
 
 
 **Unsolved mysteries:**
+
+
 Problems in the code that I'm working to solve. Send me a message if you have any insights!
