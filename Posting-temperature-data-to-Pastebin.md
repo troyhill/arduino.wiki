@@ -1,0 +1,16 @@
+Welcome to the arduino wiki!
+
+
+## Post temperature data to Pastebin
+
+Parts: 
+- an [Arduino wireless shield](http://arduino.cc/en/Main/ArduinoWiFiShield) (an ethernet is shown in the image below, but I do indeed use the wireless shield)
+- Updated wireless shield firmware or [Arduino software version 1.0.2](https://code.google.com/p/arduino/downloads/detail?name=arduino-1.0.2-windows.zip&can=2&q=). If you don't have updated firmware on your wireless shield, using the older software is a quick (but dubious) fix.
+- a thermister or temperature sensor (this example uses an [Adafruit sensor](https://learn.adafruit.com/thermistor/overview), but cheaper sensors [are available](https://www.sparkfun.com/products/250))
+
+
+Board setup:
+
+![plot?](https://raw.githubusercontent.com/troyhill/images/master/board.png "prototype board")
+
+
