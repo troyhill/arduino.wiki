@@ -1,6 +1,3 @@
-Welcome to the arduino wiki!
-
-
 ## Post temperature data to Pastebin
 
 Parts: 
