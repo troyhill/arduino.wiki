@@ -27,4 +27,5 @@ Coming soon...
 Problems in the code that I'm working to solve. Send me a message if you have any insights!
 
 - Arduino-derived pastes appear to be limited to ~90 characters. 
-   The R API does not have this limitation, which makes me suspect it is an issue with my Arduino code or perhaps a buffer size constraint.
+
+   The [R API](https://github.com/troyhill/Pastebin-API/blob/master/R/pbPost.R) does not have this limitation, which makes me suspect it is an issue with my Arduino code or perhaps a buffer size constraint.
