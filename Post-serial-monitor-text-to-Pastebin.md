@@ -31,5 +31,3 @@ No wiring necessary; just plug your USB connector into the combined Arduino/Wire
 
 
 - If you do expand the buffer, there's no purpose in making it larger than 91 bytes (equivalent to 90 input characters). The reason is that packets sent over the wireless shield are limited to 100 bytes, which with headers is about 90 characters of actual text. This buffer limitation appears baked into the wireless shield firmware, based on [Arduino forums](http://forum.arduino.cc/index.php?topic=196030.0), [this technical note](http://mssystems.emscom.net/helpdesk/knowledgebase.php?article=51), and the absence of a similar limitation from other Pastebin APIs (such as my [R API](https://github.com/troyhill/Pastebin-API/wiki)).
-
-- The paste ID that's returned is from the previous iteration. Content posts without issue; I suspect this is due to poor use of pointers.
