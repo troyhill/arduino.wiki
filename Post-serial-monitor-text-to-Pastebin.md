@@ -15,13 +15,13 @@ No wiring necessary; just plug your USB connector into the combined Arduino/Wire
 
 **Code:**
 
-[SerialToPastebin.ino](https://github.com/troyhill/arduino/blob/master/SerialToPastebin.ino)
+[SerialToPastebin.ino](https://github.com/troyhill/arduino/blob/master/SerialToPastebin/SerialToPastebin.ino)
 
 
 **Usage:**
 
 - Connect to the Arduino using the USB connector
-- Upload the [code](https://github.com/troyhill/arduino/blob/master/SerialToPastebin.ino) to the Arduino
+- Upload the [code](https://github.com/troyhill/arduino/blob/master/SerialToPastebin/SerialToPastebin.ino) to the Arduino
 - Open a serial terminal, and get pasting!
 
 
