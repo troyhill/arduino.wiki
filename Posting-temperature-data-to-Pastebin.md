@@ -1,5 +1,9 @@
 ## Post temperature data to Pastebin
 
+This code logs temperature data and posts it to Pastebin after the buffer size is reached. Unfortunately the usefulness of this code is limited by two factors: 
+(1) a very small 90-byte buffer imposed by the wireless shield firmware, and 
+(2) Pastebin's limits on the number of pastes per day (<25 per day for a free account).
+
 
 **Parts:**
 - an Arduino Uno and an [Arduino wireless shield](http://arduino.cc/en/Main/ArduinoWiFiShield) (an ethernet shield is shown in the image below, but I do indeed use the wireless shield)
@@ -26,6 +30,4 @@ Coming soon...
 
 Problems in the code that I'm working to solve. Send me a message if you have any insights!
 
-- Arduino-derived pastes appear to be limited to ~90 characters. 
-
-   The [R API](https://github.com/troyhill/Pastebin-API/blob/master/R/pbPost.R) does not have this limitation, which makes me suspect it is an issue with my Arduino code or perhaps a buffer size constraint.
+- Arduino-derived pastes are limited to 90 characters. This appears to be due to a buffer limitation in the wireless shield firmware, based on [Arduino forums](http://forum.arduino.cc/index.php?topic=196030.0), [this technical note](http://mssystems.emscom.net/helpdesk/knowledgebase.php?article=51), and the absence of a similar limitation from other Pastebin APIs (such as my [R API](https://github.com/troyhill/Pastebin-API/wiki)).
