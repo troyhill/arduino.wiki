@@ -1,6 +1,6 @@
 ## Create a Pastebin Post from Arduino's Serial Monitor 
 
-This is a simple setup for testing and developing the Pastebin API functionality. The code constructs an HTTP POST request from your inputs and returns the paste ID that's created. 
+This is a simple implementation of a Pastebin API for Arduino. The code constructs an HTTP POST request from your inputs and returns the paste ID that's created. Unfortunately, the usefulness of this code is limited by two factors: (1) a 90-byte buffer imposed by the wireless shield firmware, and (2) Pastebin's limits on the number of pastes per day (<25 per day for a free account).
 
 **Parts:**
 - an Arduino Uno and an [Arduino wireless shield](http://arduino.cc/en/Main/ArduinoWiFiShield) (an ethernet shield is shown in the image below, but I do indeed use the wireless shield)
@@ -24,10 +24,9 @@ No wiring necessary; just plug your USB connector into the combined Arduino/Wire
 - Open a serial terminal, and get pasting!
 
 
-**Unsolved mysteries:**
+**Problems:**
 
-These are problems in the code that I'm working to solve. Send me a message if you have any insights!
 
-- Arduino-derived pastes are limited to a small number of characters. This limitation appears to be imposed on the Arduino side of this setup (the R API does not have the same limitation), perhaps a serial communication issue.
+- Arduino-derived pastes are limited to 90 characters. This appears to be due to a buffer limitation in the wireless shield firmware, based on [Arduino forums](http://forum.arduino.cc/index.php?topic=196030.0), [this technical note](http://mssystems.emscom.net/helpdesk/knowledgebase.php?article=51), and the absence of a similar limitation from other Pastebin APIs (such as my [R API](https://github.com/troyhill/Pastebin-API/wiki)).
 
-- The paste ID that's returned is from the previous iteration. Content posts without issue; I suspect this is due to poor consideration of scoping or bad use of pointers, and reflects my position on the Arduino/C++ learning curve. 
+- The paste ID that's returned is from the previous iteration. Content posts without issue; I suspect this is due to poor use of pointers.
