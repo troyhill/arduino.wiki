@@ -1,6 +1,6 @@
 ## Create a Pastebin Post from Arduino's Serial Monitor 
 
-This is a simple implementation of a Pastebin API for Arduino. The code constructs an HTTP POST request from your inputs and returns the paste ID that's created. Unfortunately, the usefulness of this code is limited by two factors: (1) a 90-byte buffer imposed by the wireless shield firmware, and (2) Pastebin's limits on the number of pastes per day (<25 per day for a free account).
+This is a simple implementation of a Pastebin API for Arduino. The code constructs an HTTP POST request from your inputs and returns the paste ID that's created. Unfortunately, the usefulness of this code is limited by two factors: (1) a 64-byte serial receive buffer, and (2) Pastebin's limits on the number of pastes per day (<25 per day for a free account).
 
 **Parts:**
 - an Arduino Uno and an [Arduino wireless shield](http://arduino.cc/en/Main/ArduinoWiFiShield) (an ethernet shield is shown in the image below, but I do indeed use the wireless shield)
@@ -27,7 +27,9 @@ No wiring necessary; just plug your USB connector into the combined Arduino/Wire
 
 **Problems:**
 
+- If the 64-byte (or 63 input character) receive buffer on the serial monitor is problematic for you, I would very hesitantly suggest experimenting with the buffer size by modifying the file that defines it. This file is in the file "HardwareSerial.cpp" in your Arduino install directory (....\Arduino-1.x.x\hardware\arduino\cores\arduino\HardwareSerial.cpp). Look for the line that says "#define SERIAL_BUFFER_SIZE 64". Before you change this buffer, please note that it may exist for a purpose, likely related to the smooth functioning of your Arduino. **Changing the buffer may cause errors that are difficult to detect and debug, so I cannot recommend expanding the buffer.** 
 
-- Arduino-derived pastes are limited to 90 characters. This appears to be due to a buffer limitation in the wireless shield firmware, based on [Arduino forums](http://forum.arduino.cc/index.php?topic=196030.0), [this technical note](http://mssystems.emscom.net/helpdesk/knowledgebase.php?article=51), and the absence of a similar limitation from other Pastebin APIs (such as my [R API](https://github.com/troyhill/Pastebin-API/wiki)).
+
+- If you do expand the buffer, there's no purpose in making it larger than 91 bytes (equivalent to 90 input characters). The reason is that packets sent over the wireless shield are limited to 100 bytes, which with headers is about 90 characters of actual text. This buffer limitation appears baked into the wireless shield firmware, based on [Arduino forums](http://forum.arduino.cc/index.php?topic=196030.0), [this technical note](http://mssystems.emscom.net/helpdesk/knowledgebase.php?article=51), and the absence of a similar limitation from other Pastebin APIs (such as my [R API](https://github.com/troyhill/Pastebin-API/wiki)).
 
 - The paste ID that's returned is from the previous iteration. Content posts without issue; I suspect this is due to poor use of pointers.
