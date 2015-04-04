@@ -17,7 +17,7 @@ This code logs temperature data and posts it to Pastebin after the buffer size i
 ![plot?](https://raw.githubusercontent.com/troyhill/images/master/board.png "prototype board")
 
 **Code:**
-- [Temperature to Pastebin.ino](https://github.com/troyhill/arduino/blob/master/TemperatureToPastebin.ino)
+- [Temperature to Pastebin.ino](https://github.com/troyhill/arduino/blob/master/TemperatureToPastebin/TemperatureToPastebin.ino)
 
 
 **Usage:**
